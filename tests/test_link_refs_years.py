@@ -39,6 +39,10 @@ class YearsCompatibleTests(unittest.TestCase):
         self.assertFalse(link_refs.years_compatible(person(1819, 1879), person(1200, 1275), "family", "סבו מצד אמו"))
         self.assertTrue(link_refs.years_compatible(person(1150, 1230), person(1015, 1105), "family", "נכדו"))
 
+    def test_relation_word_followed_by_a_comma_is_checked(self):
+        self.assertFalse(link_refs.years_compatible(
+            person(1819, 1879), person(1200, 1275), "family", "נכדו, בן בתו"))
+
     def test_descendant_relation_is_never_checked(self):
         self.assertTrue(link_refs.years_compatible(person(1160, 1230), person(1685, 1741), "family", "מצאצאיו"))
 
@@ -60,6 +64,12 @@ class YearsCompatibleTests(unittest.TestCase):
         self.assertFalse(link_refs.years_compatible(yochanan, yannai, "teachers"))
         self.assertTrue(link_refs.years_compatible(
             yochanan, yannai, "teachers", other_facts={"birth_date": dates(300, 7), "death_date": dates(300, 7)}))
+
+    def test_decade_precision_and_years_before_the_common_era(self):
+        self.assertTrue(link_refs.years_compatible(
+            person(1700, 1770), person(1820, 1890), "teachers", other_facts={"birth_date": dates(1820, 8)}))
+        self.assertTrue(link_refs.years_compatible(person(-110, -10), person(-10, 70), "students"))
+        self.assertFalse(link_refs.years_compatible(person(-300, -230), person(-10, 70), "students"))
 
     def test_contradictory_years_do_not_block(self):
         # Born after death: the registry years cannot be trusted.

@@ -88,7 +88,7 @@ FAMILY_YEAR_GAP = {
     "בן אחיו": 110, "בן אחותו": 110, "סבו": 150, "נכדו": 150,
 }
 LEADING_RELATION = re.compile(
-    "^(" + "|".join(sorted(map(re.escape, FAMILY_YEAR_GAP), key=len, reverse=True)) + r")(?:\s|$)")
+    "^(" + "|".join(sorted(map(re.escape, FAMILY_YEAR_GAP), key=len, reverse=True)) + r")(?:[\s,]|$)")
 LINEAGE_RELATION = re.compile(r"צאצא|מזרע")
 # Wikidata stores an imprecise date as one year: "+0300" with century
 # precision is the 3rd century. Widen such a year to every year it may mean.

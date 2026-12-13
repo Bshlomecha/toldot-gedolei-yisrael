@@ -152,13 +152,15 @@ can reduce the number of links when regenerating the collection; review
 unresolved candidates against the raw sources before adding an override.
 Teacher/student matching keeps its name-and-era fallback.
 
-A name match without relation evidence - a teacher, a student, or a relation
-with no Wikidata property (father-in-law, grandson, "בנו וממלא מקומו") - is
-also dropped when the two birth years are too far apart for the relation:
-110 years, or 150 for a grandparent. A year Wikidata records only to the
-century or millennium counts as every year it may mean, a missing birth year
-is estimated from the death year, and contradictory or missing years never
-block a link. Biblical figures and lineage relations ("מצאצאיו") are not
+A name match without relation evidence is also dropped when the two birth
+years are too far apart for the relation: 110 years, or 150 for a
+grandparent. This applies to teachers, students, and relations that start
+with a relation word in `FAMILY_YEAR_GAP` (`scripts/link_refs.py`) but have
+no exact Wikidata property: "חותנו", "נכדו, בן בתו", "בנו וממלא מקומו".
+A year Wikidata records only to the decade, century or millennium counts as
+every year it may mean, a missing birth year is estimated from the death
+year, and contradictory or missing years never block a link. Biblical
+figures, lineage relations ("מצאצאיו") and other relation words are not
 checked.
 
 Manual family decisions should include the exact relation and name:
