@@ -150,7 +150,16 @@ either snapshot identifies the candidate as a direct relative.
 Missing or ambiguous evidence leaves the name visible without a link. This
 can reduce the number of links when regenerating the collection; review
 unresolved candidates against the raw sources before adding an override.
-Teacher/student matching keeps its existing name-and-era fallback.
+Teacher/student matching keeps its name-and-era fallback.
+
+A name match without relation evidence - a teacher, a student, or a relation
+with no Wikidata property (father-in-law, grandson, "בנו וממלא מקומו") - is
+also dropped when the two birth years are too far apart for the relation:
+110 years, or 150 for a grandparent. A year Wikidata records only to the
+century or millennium counts as every year it may mean, a missing birth year
+is estimated from the death year, and contradictory or missing years never
+block a link. Biblical figures and lineage relations ("מצאצאיו") are not
+checked.
 
 Manual family decisions should include the exact relation and name:
 

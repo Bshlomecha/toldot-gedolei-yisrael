@@ -99,7 +99,8 @@
     "src": [
      "wikipedia",
      "toldot_tannaim"
-    ]
+    ],
+    "ref": "Q1304973"
    },
    {
     "value": "רב אשי",
@@ -111,7 +112,8 @@
     "value": "רב נחמן בר יצחק",
     "src": [
      "wikipedia"
-    ]
+    ],
+    "ref": "Q2124834"
    }
   ],
   "students": [
